@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UpDevix Course Dashboard - Watch your course lectures">
+  <meta name="keywords" content="UpDevix, Java, Spring Boot, Full Stack, Course, Dashboard">
+  <meta name="author" content="UpDevix">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard | UpDevix Course Platform</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- ===== Top Bar ===== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+          &#9776;
+        </button>
+        <a href="dashboard.html" class="topbar-logo">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="12" fill="url(#tb-grad)"/>
+            <path d="M14 18L24 28L34 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 28L24 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+            <defs>
+              <linearGradient id="tb-grad" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </a>
+        <span class="topbar-brand">UpDevix</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-progress">
+          <div class="topbar-progress-bar">
+            <div class="topbar-progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <span id="progressText">0% Complete</span>
+        </div>
+        <button class="logout-btn" id="logoutBtn" title="Logout">
+          &#9211;
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Course</h2>
+        <div class="course-title" id="courseTitle">Java Full Stack Development</div>
+        <div class="course-meta" id="courseMeta">8 lectures &bull; UpDevix</div>
+      </div>
+      <ul class="lecture-list" id="lectureList">
+        <!-- Populated by JS -->
+      </ul>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== Main Content ===== -->
+    <main class="main-content">
+
+      <!-- Video Player -->
+      <div class="video-container">
+        <div class="video-wrapper" id="videoWrapper">
+          <!-- Loading Spinner -->
+          <div class="video-loading" id="videoLoading">
+            <div class="spinner"></div>
+          </div>
+          <!-- iframe or placeholder injected here by JS -->
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+          <button class="control-btn" data-tooltip="Previous (Shift+Left)" onclick="prevLecture()">
+            &#9198;
+          </button>
+          <button class="control-btn" data-tooltip="Next (Shift+Right)" onclick="nextLecture()">
+            &#9197;
+          </button>
+          <div class="control-separator"></div>
+          <button class="control-btn" id="fullscreenBtn" data-tooltip="Fullscreen (F)">
+            &#9974;
+          </button>
+          <div class="control-separator"></div>
+          <select class="speed-select" onchange="handleSpeedChange(this)" data-tooltip="Playback Speed" title="Playback Speed">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <div class="control-separator"></div>
+          <button class="control-btn ripple" onclick="markCurrentComplete()" data-tooltip="Mark Complete" style="font-size:0.8rem;width:auto;padding:6px 12px;gap:4px;display:flex;align-items:center;">
+            &#10003; Complete
+          </button>
+          <span class="player-time" id="playerTime"></span>
+        </div>
+      </div>
+
+      <!-- Lecture Detail -->
+      <div class="lecture-detail">
+        <h1 class="lecture-detail-title" id="lectureDetailTitle">Select a lecture to begin</h1>
+        <div class="lecture-detail-meta" id="lectureDetailMeta"></div>
+
+        <!-- Navigation -->
+        <div class="lecture-nav">
+          <button class="nav-btn" id="prevBtn" disabled>
+            &larr; Previous Lecture
+          </button>
+          <button class="nav-btn" id="nextBtn">
+            Next Lecture &rarr;
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/access.js"></script>
+  <script src="js/lectures.js"></script>
+  <script src="js/player.js"></script>
+
+</body>
+</html>
