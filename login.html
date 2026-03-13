@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UpDevix Course Platform - Login to access your lectures">
+  <meta name="keywords" content="UpDevix, Java, Spring Boot, Full Stack, Course, Lectures">
+  <meta name="author" content="UpDevix">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Login | UpDevix Course Platform</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-page">
+    <div class="login-card">
+      <!-- Logo -->
+      <div class="login-logo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="url(#logo-grad)"/>
+          <path d="M14 18L24 28L34 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 28L24 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="48" y2="48">
+              <stop stop-color="#2563EB"/>
+              <stop offset="1" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Brand -->
+      <div class="login-brand">
+        <h1>UpDevix</h1>
+      </div>
+      <p class="login-subtitle">Enter your course password to continue</p>
+
+      <!-- Error Message -->
+      <div id="loginError" class="login-error">
+        <span>&#9888;</span>
+        <span>Invalid password. Please try again.</span>
+      </div>
+
+      <!-- Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="passwordInput">Course Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">&#128274;</span>
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
+              &#128065;
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn ripple">
+          Access Course &rarr;
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p>Powered by <a href="https://www.updevix.com" target="_blank" rel="noopener">UpDevix</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Script -->
+  <script src="js/access.js"></script>
+  <script>
+    // If already logged in, redirect to dashboard
+    if (localStorage.getItem("auth") === "true") {
+      window.location.href = "dashboard.html";
+    }
+    // Auto-focus password field
+    document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById("passwordInput").focus();
+    });
+  </script>
+
+</body>
+</html>
